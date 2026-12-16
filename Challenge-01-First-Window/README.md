@@ -1,18 +1,21 @@
-## Getting Started
+# My First Java Swing Window
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+A simple desktop GUI application built with Java Swing that demonstrates basic window creation, component positioning, and event handling.
 
-## Folder Structure
+## Features
 
-The workspace contains two folders by default, where:
+* **Custom Window (`JFrame`):** Opens a 400x300 pixel desktop window titled *"My First Application"*.
+* **Interactive UI:** Displays a welcome message (`JLabel`) and an interactive button (`JButton`).
+* **Event Handling (`ActionListener`):** Dynamically updates the label text when the button is clicked.
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+## Prerequisites
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+* **Java Development Kit (JDK):** Version 8 or higher installed on your system.
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+## How to Run
 
-## Dependency Management
-
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+1. **Clone or download** this repository to your local machine.
+2. **Open your terminal** or command prompt and navigate to the folder containing `MyFirstWindow.java`.
+3. **Compile the code:**
+   ```bash
+   javac MyFirstWindow.java
