@@ -1,18 +1,22 @@
-## Getting Started
+# Simple Calculator (Java Swing)
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+A desktop calculator built with Java Swing that takes two numeric inputs and performs basic arithmetic operations (`+`, `-`, `*`, `/`).
 
-## Folder Structure
+## Features
 
-The workspace contains two folders by default, where:
+- **Basic Arithmetic:** Addition (`+`), subtraction (`-`), multiplication (`*`), and division (`/`).
+- **Empty Field Validation:** Alerts the user if either input field is left blank or contains only spaces.
+- **Invalid Input Handling:** Catches non-numeric text (such as letters) using `try-catch` and `NumberFormatException` without crashing.
+- **Division by Zero Guard:** Prevents dividing by `0` and displays an error dialog instead of showing `Infinity`.
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+## Tech Stack
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+- **Language:** Java
+- **GUI & Events:** `javax.swing`, `java.awt.event.ActionListener`
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+## How to Run
 
-## Dependency Management
-
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+1. Open a terminal in the folder containing `SimpleCalculator.java`.
+2. Compile the source file:
+   ```bash
+   javac SimpleCalculator.java
