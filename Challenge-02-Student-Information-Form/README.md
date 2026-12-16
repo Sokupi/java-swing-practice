@@ -1,18 +1,24 @@
-## Getting Started
+# Student Information Form
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+A desktop graphical user interface (GUI) application built in Java using **Swing** and **AWT** event handling to capture, validate, display, and clear basic student details.
 
-## Folder Structure
+## Features
 
-The workspace contains two folders by default, where:
+- **Input Fields:** Collects **First Name**, **Last Name**, and **Student ID** using `JTextField` components.
+- **Input Validation:** Checks that all fields are non-empty upon submission and displays a warning dialog (`JOptionPane.WARNING_MESSAGE`) if any field is blank.
+- **Information Preview:** Displays entered student details in a formatted confirmation popup (`JOptionPane.INFORMATION_MESSAGE`).
+- **Clear Action:** Resets all text fields to empty strings when **Clear** is clicked.
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+## Prerequisites
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+- **Java Development Kit (JDK)** (Java 8 or newer recommended)
+- A terminal/command prompt or a Java IDE (such as VS Code, NetBeans, or Eclipse)
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+## How to Run
 
-## Dependency Management
+### Using the Command Line
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+1. Save the source code as `StudentInformationForm.java`.
+2. Open a terminal in the file's directory and compile:
+   ```bash
+   javac StudentInformationForm.java
