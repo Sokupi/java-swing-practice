@@ -1,18 +1,32 @@
-## Getting Started
+# Student Grade Calculator (Java Swing)
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+A desktop GUI application built with **Java Swing** that calculates a student's weighted final grade from Quiz, Assignment, and Examination scores and displays the corresponding remark.
 
-## Folder Structure
+## Features
+- Calculates weighted final grade using:
+  - **Quizzes:** 30%
+  - **Assignments:** 20%
+  - **Examination:** 50%
+- Assigns remarks based on the final grade:
+  - **90–100:** Excellent
+  - **80–89:** Very Good
+  - **75–79:** Passed
+  - **Below 75:** Failed
+- Validates inputs for empty fields, non-numeric values, and scores outside `0–100`.
+- Displays results formatted to two decimal places in read-only fields.
+- Includes a **Clear** button with a confirmation dialog (`JOptionPane.showConfirmDialog`).
 
-The workspace contains two folders by default, where:
+## Formula
+$$\text{FinalGrade} = (\text{Quiz} \times 0.30) + (\text{Assignment} \times 0.20) + (\text{Exam} \times 0.50)$$
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+## How to Run
+1. Make sure you have a Java Development Kit (JDK) installed.
+2. Compile and run `StudentGradeCalculator.java`:
+   ```bash
+   javac StudentGradeCalculator.java
+   java StudentGradeCalculator
+   ```
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
-
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
-
-## Dependency Management
-
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+## Practice Notes & Next Steps
+- Built as a single-class Swing practice exercise using `JFrame`, `JLabel`, `JTextField`, `JButton`, `JOptionPane`, and `ActionListener`.
+- Future improvements: refactor repeated validation/UI setup into helper methods and experiment with layout managers (`BorderLayout`, `GridLayout`, `FlowLayout`).
