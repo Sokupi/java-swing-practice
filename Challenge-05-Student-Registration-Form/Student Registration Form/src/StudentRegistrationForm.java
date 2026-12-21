@@ -99,20 +99,35 @@ public class StudentRegistrationForm {
                 cmbCourse.getSelectedIndex() == -1 || cmbYearLevel.getSelectedIndex() == -1 ||
                 (!rbtnMale.isSelected() && !rbtnFemale.isSelected()) ||
                 (!chkProgramming.isSelected() && !chkGaming.isSelected() && !chkSports.isSelected() && !chkMusic.isSelected())) {
-                JOptionPane.showMessageDialog(frame, "Please fill in all fields", "ERROR", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(
+                    frame, 
+                    "Please fill in all fields", 
+                    "ERROR", 
+                    JOptionPane.WARNING_MESSAGE);
             }
+
             // CONDITION (CHECKS IF NAME CONTAINS ONLY LETTERS AND SPACES)
             else if (!name.matches("[a-zA-Z ]+")) {
-                JOptionPane.showMessageDialog(frame, "Please enter letters only", "ERROR", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(
+                    frame, 
+                    "Please enter letters only", 
+                    "ERROR", 
+                    JOptionPane.WARNING_MESSAGE);
             }
+
             else {
                 String gender = rbtnMale.isSelected() ? "Male" : "Female";
 
                 StringBuilder interestItems = new StringBuilder();
-                if (chkProgramming.isSelected()) interestItems.append("<li>Programming</li>");
-                if (chkGaming.isSelected())      interestItems.append("<li>Gaming</li>");
-                if (chkSports.isSelected())      interestItems.append("<li>Sports</li>");
-                if (chkMusic.isSelected())       interestItems.append("<li>Music</li>");
+
+                if (chkProgramming.isSelected()) 
+                    interestItems.append ("<li>Programming</li>");
+                if (chkGaming.isSelected())      
+                    interestItems.append("<li>Gaming</li>");
+                if (chkSports.isSelected())      
+                    interestItems.append("<li>Sports</li>");
+                if (chkMusic.isSelected())       
+                    interestItems.append("<li>Music</li>");
 
                 String htmlSummary = "<html><body style='font-family:Segoe UI,Arial,sans-serif; margin:4px; color:#1f2937;'>"
                         + "<div style='font-size:15px; font-weight:bold; color:#0f172a; margin-bottom:8px;'>"
