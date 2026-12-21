@@ -13,7 +13,7 @@ public class StudentRegistrationForm {
         // WINDOW
         JFrame frame = new JFrame("Student Registration Form");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(350, 480);
+        frame.setSize(500, 480);
         frame.setResizable(false);
         frame.setLocationRelativeTo(null);
         frame.setLayout(null);
@@ -23,14 +23,14 @@ public class StudentRegistrationForm {
         lblName.setBounds(50, 25, 100, 30);
 
         JTextField txtName = new JTextField();
-        txtName.setBounds(100, 25, 200, 30);
+        txtName.setBounds(100, 25, 300, 30);
 
         // LABEL AND TEXT FIELD (EMAIL)
         JLabel lblEmail = new JLabel("Email");
         lblEmail.setBounds(50, 75, 100, 30);
 
         JTextField txtEmail = new JTextField();
-        txtEmail.setBounds(100, 75, 200, 30);
+        txtEmail.setBounds(100, 75, 300, 30);
 
         // LABEL AND COMBO BOX (COURSE)
         JLabel lblCourse = new JLabel("Course");
@@ -45,7 +45,7 @@ public class StudentRegistrationForm {
         };
 
         JComboBox<String> cmbCourse = new JComboBox<>(course);
-        cmbCourse.setBounds(100, 125, 200, 30);
+        cmbCourse.setBounds(100, 125, 300, 30);
 
         // LABEL AND COMBO BOX (YEAR LEVEL)
         JLabel lblYearLevel = new JLabel("Year Level");
@@ -54,7 +54,7 @@ public class StudentRegistrationForm {
         String[] yearLevels = {"1st Year", "2nd Year", "3rd Year", "4th Year"};
 
         JComboBox<String> cmbYearLevel = new JComboBox<>(yearLevels);
-        cmbYearLevel.setBounds(100, 175, 200, 30);
+        cmbYearLevel.setBounds(100, 175, 300, 30);
 
         // LABEL AND RADIO BUTTON (GENDER)
         JLabel lblGender = new JLabel("Gender");
@@ -64,10 +64,13 @@ public class StudentRegistrationForm {
         rbtnMale.setBounds(100, 225, 100, 30);
         JRadioButton rbtnFemale = new JRadioButton("Female");
         rbtnFemale.setBounds(200, 225, 100, 30);
+        JRadioButton rbtnPreferNotSay = new JRadioButton("Prefer not say");
+        rbtnPreferNotSay.setBounds(300, 225, 100, 30);
 
         ButtonGroup genderGroup = new ButtonGroup();
         genderGroup.add(rbtnMale);
         genderGroup.add(rbtnFemale);
+        genderGroup.add(rbtnPreferNotSay);
 
         // LABEL AND CHECKBOX (INTERESTS)
         JLabel lblInterests = new JLabel("Interests");
@@ -106,7 +109,7 @@ public class StudentRegistrationForm {
                     JOptionPane.WARNING_MESSAGE);
             }
 
-            // CONDITION (CHECKS IF NAME CONTAINS ONLY LETTERS AND SPACES)
+            // CONDITION: CHECKS IF NAME CONTAINS ONLY LETTERS AND SPACES
             else if (!name.matches("[a-zA-Z ]+")) {
                 JOptionPane.showMessageDialog(
                     frame, 
@@ -115,8 +118,30 @@ public class StudentRegistrationForm {
                     JOptionPane.WARNING_MESSAGE);
             }
 
+            // CONDITION: Checks if email is valid
+            if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
+                JOptionPane.showMessageDialog(
+                    frame,
+                    "Please enter a valid email address.",
+                    "Invalid Email",
+                    JOptionPane.WARNING_MESSAGE
+                );
+                return;
+            }
+
             else {
-                String gender = rbtnMale.isSelected() ? "Male" : "Female";
+                String gender = "";
+
+                // CONDITION: Updates based on what user has chosen
+                if (rbtnMale.isSelected()) {
+                    gender = "Male";
+                }
+                else if (rbtnFemale.isSelected()) {
+                    gender = "Female";
+                }
+                else if (rbtnPreferNotSay.isSelected()) {
+                    gender = "Prefer not say";
+                }
 
                 StringBuilder interestItems = new StringBuilder();
 
@@ -166,16 +191,28 @@ public class StudentRegistrationForm {
             }
         });
 
+        // ACTION LISTENER: CLEAR BUTTON
         btnClear.addActionListener(e -> {
-            txtName.setText("");
-            txtEmail.setText("");
-            cmbCourse.setSelectedIndex(0);
-            cmbYearLevel.setSelectedIndex(0);
-            genderGroup.clearSelection();
-            chkProgramming.setSelected(false);
-            chkGaming.setSelected(false);
-            chkSports.setSelected(false);
-            chkMusic.setSelected(false);
+            // WINDOW (CONFIRM)
+            int confirm = JOptionPane.showConfirmDialog(
+                frame,
+                "Are you sure you want to clear the form?",
+                "Confirm",
+                JOptionPane.YES_NO_OPTION
+            );
+
+            // CONDITION: Clears if user clicked "Yes"
+            if (confirm == JOptionPane.YES_OPTION) {
+                txtName.setText("");
+                txtEmail.setText("");
+                cmbCourse.setSelectedIndex(-1);
+                cmbYearLevel.setSelectedIndex(-1);
+                genderGroup.clearSelection();
+                chkProgramming.setSelected(false);
+                chkGaming.setSelected(false);
+                chkSports.setSelected(false);
+                chkMusic.setSelected(false);
+            }
         });
 
         // WINDOW AND COMPONENTS
@@ -194,6 +231,7 @@ public class StudentRegistrationForm {
         frame.add(lblGender);
         frame.add(rbtnMale);
         frame.add(rbtnFemale);
+        frame.add(rbtnPreferNotSay);
 
         frame.add(lblInterests);
         frame.add(chkProgramming);
