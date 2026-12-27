@@ -1,29 +1,28 @@
 # Student Record Management System
 
-A desktop Java Swing application for creating, viewing, updating, deleting, and searching student records in an interactive table.
+A desktop Java Swing prototype for managing student records. The core UI layout and form/table components are in place, and work is moving from layout polish into action wiring, validation, and regression testing.
 
 ## Status
-**In-Memory CRUD & Live Search Implemented** — Form validation, duplicate-ID checks, row selection syncing, `TableRowSorter` filtering, and EDT startup are in place. Persistence is still not implemented (records reset on exit).
+**WIP — Layout & Components Complete; Wiring & QA In Progress** (core layout and `clearForm()` helper exist; event listeners, centralized validation, search filtering, persistence, and filtered-row QA checks are still being finalized).
 
 ### Implemented
-- **EDT-safe Swing entry point:** Wraps UI initialization in `SwingUtilities.invokeLater(...)` inside `StudentRecordManagementSystem.java`.
-- **Split-pane layout:** `BorderLayout` main frame with a header label and a two-column `GridLayout` workspace.
-- **Form panel (`GridBagLayout`):** Inputs for `ID`, `First Name`, `Last Name`, `Sex` (`ButtonGroup` radio buttons: `Male`, `Female`, `Prefer not say`), `Phone`, and a wrapped `JTextArea` inside a `JScrollPane` for `Address`.
-- **CRUD actions & validation:**
-  - `Add`: Validates required fields (`ID`, `First Name`, `Last Name`, `Sex`), enforces case-insensitive unique IDs, and appends rows to `DefaultTableModel`.
-  - `Edit`: Requires a selected row, maps view-to-model indices (`convertRowIndexToModel`), validates inputs, prevents duplicate IDs against other rows, and updates the record.
-  - `Remove`: Prompts for confirmation via `JOptionPane` before deleting the selected row.
-- **Live search & non-editable table:** `JTable` with `isCellEditable(...)` disabled (updates go through the form), automatic form population on row selection, and real-time case-insensitive filtering via `DocumentListener` + `TableRowSorter` + `Pattern.quote(...)`.
+- Main `JFrame` shell with `BorderLayout` header and split `GridLayout` workspace.
+- Form panel (`GridBagLayout`) with inputs for ID, First Name, Last Name, Sex (`ButtonGroup` radio buttons), Phone, Address (`JTextArea` in `JScrollPane`), and action buttons (`Remove`, `Edit`, `Add`).
+- Form reset helper (`clearForm()`) available for reuse.
+- Table panel (`BorderLayout`) with a search bar (`txtSearch`) and a `DefaultTableModel`-backed `JTable`.
 
 ### Next Steps
-- [ ] Optional copy polish: decide whether to keep `"Prefer not say"` or change to `"Prefer not to say"` (note: update `getSelectedSex()` / `setSelectedSex()` together if changed).
-- [ ] Add input format checks (e.g., phone digits/length and clearer focus handling on validation errors).
-- [ ] Add a clear/reset form button for canceling an edit without mutating a row.
-- [ ] Connect a persistence layer (CSV/JSON export/import or JDBC/SQL repository).
+- [ ] Fix minor label typos (`"IH:"` -> `"ID:"`, `"Prefer not say"` -> `"Prefer not to say"`).
+- [ ] Add a `Clear` button wired to `clearForm()` so users can cancel an edit without adding or removing records.
+- [ ] Extract required-field validation for the six form fields into a shared `boolean` helper method to avoid duplicating logic between `Add` and `Edit`.
+- [ ] Confirm and document field optionality rules (currently `Phone` and `Address` allow blanks; add explicit phone validation before saving if required).
+- [ ] Wire `Add`, `Edit`, and `Remove` action listeners and form validation.
+- [ ] Implement live table filtering from the search field (`txtSearch`).
+- [ ] Verify the filtered-row workflow: add three students, search for the second, edit their name, remove them, clear the search, and confirm the other two records are unchanged.
+- [ ] Connect a persistence layer (CSV/JSON, JDBC/SQL, or service class).
+- [ ] Wrap Swing startup in `SwingUtilities.invokeLater(...)`.
 
 ## Run Locally
-Requires JDK 8+ (tested with standard Swing/AWT APIs).
-
 ```bash
 javac StudentRecordManagementSystem.java
 java StudentRecordManagementSystem
